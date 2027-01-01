@@ -10,6 +10,7 @@
    STYLES — editorial moodboard aesthetic, palette-reactive accents
    ============================================================================ */
 :root {
+  color-scheme: light;
   --paper: #FAF7F2;
   --paper-2: #F3EEE6;
   --card: #FFFFFF;
@@ -856,12 +857,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .seg-btn.active { background: var(--accent); color: #fff; }
 .lighting-row { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin: 4px 0 10px; }
 .scene-frame { border-radius: 14px; }
-.lighting-candle .scene-frame { position: relative; }
-.lighting-candle .scene-frame svg { filter: sepia(.35) saturate(1.15) brightness(.94) contrast(1.05); }
-.lighting-candle .scene-frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse at 50% 35%, rgba(255,196,96,.10) 0%, rgba(146,76,18,.26) 100%); pointer-events: none; }
-.lighting-fairy .scene-frame { position: relative; }
-.lighting-fairy .scene-frame svg { filter: brightness(.84) saturate(1.12) contrast(1.06) hue-rotate(-10deg); }
-.lighting-fairy .scene-frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse at 50% 30%, rgba(150,180,255,.06) 0%, rgba(24,34,84,.30) 100%); pointer-events: none; }
+.lighting-candle .scene-frame, .lighting-candle .mood-scene { position: relative; background: #F1E2BC; }
+.lighting-candle .scene-frame svg, .lighting-candle .mood-scene svg { filter: brightness(1) saturate(1.08) contrast(1.03); }
+.lighting-candle .scene-frame::after, .lighting-candle .mood-scene::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 72% 56% at 50% 32%, rgba(255,205,110,.20) 0%, rgba(255,205,110,0) 55%), radial-gradient(ellipse at center, transparent 62%, rgba(120,64,16,.13) 100%); pointer-events: none; }
+.lighting-fairy .scene-frame, .lighting-fairy .mood-scene { position: relative; background: #DCE4F4; }
+.lighting-fairy .scene-frame svg, .lighting-fairy .mood-scene svg { filter: brightness(.99) saturate(1.06) contrast(1.03); }
+.lighting-fairy .scene-frame::after, .lighting-fairy .mood-scene::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 66% 52% at 50% 28%, rgba(170,200,255,.10) 0%, rgba(170,200,255,0) 55%), radial-gradient(ellipse at center, transparent 64%, rgba(26,34,80,.12) 100%); pointer-events: none; }
 
 /* Rooms v5 — calmer and more spacious */
 .zones-v5 .zone-link { align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; }
@@ -1041,9 +1042,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ---- V6: step navigation + scroll hint ----------------------------------- */
 .step-nav-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin: 26px 0 8px; }
-.scroll-hint { position: fixed; left: 50%; bottom: 20px; z-index: 60; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 10px 18px; border-radius: 100px; box-shadow: 0 10px 28px rgba(30,25,20,.18); cursor: pointer; font-family: inherit; max-width: calc(100vw - 24px); animation: bob 2.2s ease-in-out infinite; transition: opacity .3s ease; }
-.scroll-hint.gone { opacity: 0; pointer-events: none; }
-@keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 5px); } }
+.scroll-hint { position: fixed; left: 50%; bottom: 20px; z-index: 60; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--ink); font-size: 12.5px; font-weight: 600; padding: 10px 18px; border-radius: 100px; box-shadow: 0 10px 28px rgba(30,25,20,.18); cursor: pointer; font-family: inherit; max-width: calc(100vw - 24px); animation: bob 3.4s ease-in-out infinite; transition: opacity .6s ease, visibility .6s ease; visibility: visible; }
+.scroll-hint.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 3px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
 @media (max-width: 760px) { .scroll-hint { bottom: 86px; font-size: 12px; padding: 9px 14px; } }
 @media print { .scroll-hint { display: none !important; } }
 
@@ -1229,6 +1231,17 @@ button.mood-initials { background: transparent; font-family: var(--serif); curso
   body { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
   .mobile-dock { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---- V12: confirmed full reset (danger zone in Personalise) ----------------- */
+.danger-zone { margin-top: 22px; border: 1.5px dashed #CF9A9A; background: color-mix(in srgb, #9D2C2C 6%, var(--card)); border-radius: 14px; padding: 16px; }
+.danger-zone strong { color: #8F2D2D; }
+.danger-zone p { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin: 6px 0 12px; }
+.danger-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.danger-actions span { font-weight: 700; color: #8F2D2D; font-size: 13px; }
+.btn-danger { background: #9D2C2C; border-color: #9D2C2C; color: #fff; }
+.btn-danger:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-danger-ghost { border-color: #CF9A9A; color: #8F2D2D; background: transparent; }
+.btn-danger-ghost:hover { background: #9D2C2C; border-color: #9D2C2C; color: #fff; }
 
 </style>
 </head>
@@ -2575,6 +2588,7 @@ const expandedModules = new Set();
 let confirmDeletePaletteId = null;
 let confirmDeleteTemplateId = null;
 let confirmDeleteMixId = null;
+let confirmResetAll = false;
 let pendingShareToast = false;
 let state = loadState();
 let toastTimer = null;
@@ -3216,25 +3230,71 @@ function scrollHintText() {
     plan: '↓ Scroll — spot-by-spot finishing touches, moodboard & favourites below'
   }[state.step] || '';
 }
-function renderScrollHint() {
-  const txt = scrollHintText();
-  if (!txt) return '';
-  return `<button type="button" class="scroll-hint no-print" data-action="scroll-down" aria-label="Scroll down to see more">${esc(txt)}</button>`;
+/* Scroll hint (V13): ONE persistent pill appended to <body> — never rebuilt by
+   render(), so choosing anything cannot restart its animation or flash it in
+   and out. It appears once per step, stays put while the visitor is near the
+   top, fades gently once they have clearly scrolled down (or tapped it), and
+   then stays away for good — until a full reset clears the memory. */
+const SCROLL_HINT_KEY = 'engagement-decor-planner-scrollhint-v1';
+const SCROLL_HINT_SEEN_Y = 160;
+let scrollHintEl = null;
+let scrollHintSeen = (() => {
+  try {
+    const arr = JSON.parse(localStorage.getItem(SCROLL_HINT_KEY) || '[]');
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) { return new Set(); }
+})();
+function persistScrollHintSeen() {
+  try { localStorage.setItem(SCROLL_HINT_KEY, JSON.stringify([...scrollHintSeen])); } catch (e) {}
+}
+function markScrollHintSeen(step) {
+  if (!step || scrollHintSeen.has(step)) return;
+  scrollHintSeen.add(step);
+  persistScrollHintSeen();
+}
+function resetScrollHintSeen() {
+  scrollHintSeen = new Set();
+  try { localStorage.removeItem(SCROLL_HINT_KEY); } catch (e) {}
+}
+function ensureScrollHintEl() {
+  if (scrollHintEl && document.contains(scrollHintEl)) return scrollHintEl;
+  const existing = document.querySelector('.scroll-hint');
+  if (existing) { scrollHintEl = existing; return existing; }
+  if (!document.body) return null;
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'scroll-hint no-print gone';
+  el.dataset.action = 'scroll-down';
+  el.setAttribute('aria-label', 'Scroll down to see more');
+  document.body.appendChild(el);
+  scrollHintEl = el;
+  return el;
 }
 function updateScrollHint() {
-  const el = document.querySelector('.scroll-hint');
+  const el = ensureScrollHintEl();
   if (!el) return;
+  const txt = scrollHintText();
   const doc = document.documentElement;
   const tall = doc.scrollHeight > window.innerHeight + 120;
   const nearBottom = window.scrollY + window.innerHeight > doc.scrollHeight - 140;
-  const hide = !tall || window.scrollY > 50 || nearBottom || state.guidedOpen || state.settingsOpen;
-  el.classList.toggle('gone', hide);
+  const overlayOpen = !!(state.guidedOpen || state.settingsOpen || state.previewTemplateId || state.previewFlowerId || state.secretOpen);
+  // Only count it as "seen" if the hint was actually on screen as the visitor
+  // scrolled — an automatic jump/smooth-scroll (e.g. switching steps) must not
+  // silently consume the new step's one showing.
+  const wasShown = !el.classList.contains('gone');
+  if (txt && wasShown && !overlayOpen && window.scrollY > SCROLL_HINT_SEEN_Y) markScrollHintSeen(state.step);
+  const show = !!txt && tall && !nearBottom && !overlayOpen && !scrollHintSeen.has(state.step) && window.scrollY <= SCROLL_HINT_SEEN_Y;
+  if (txt && el.textContent !== txt) el.textContent = txt;
+  el.classList.toggle('gone', !show);
+  el.tabIndex = show ? 0 : -1;
+  el.setAttribute('aria-hidden', show ? 'false' : 'true');
 }
 let scrollHintBound = false;
 function bindScrollHint() {
   if (scrollHintBound) return;
   scrollHintBound = true;
   window.addEventListener('scroll', () => updateScrollHint(), { passive: true });
+  window.addEventListener('resize', () => updateScrollHint(), { passive: true });
 }
 
 function renderTopbar() {
@@ -4550,7 +4610,7 @@ function renderGuided() {
 }
 
 function renderSettings() {
-  if (!state.settingsOpen) return '';
+  if (!state.settingsOpen) { confirmResetAll = false; return ''; }
   const s = state.settings;
   return `<div class="drawer-backdrop" data-action="backdrop-close">
     <div class="drawer" role="dialog" aria-label="Personalise the website">
@@ -4565,10 +4625,14 @@ function renderSettings() {
       <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
         <button class="btn btn-primary" data-action="close-settings">Done ✓</button>
         <button class="btn" data-action="share-link">🔗 Copy share link</button>
-        <button class="btn" data-action="reset-all">Reset finishing touches &amp; flower choices</button>
       </div>
       <p class="small muted" style="margin-top:20px">Everything you pick is saved automatically in this browser, so she can come back and keep designing.</p>
       <p class="enc-note" style="margin-top:10px">${encText('settings')}</p>
+      <div class="danger-zone">
+        <strong>Start completely from scratch</strong>
+        <p>Erases <strong>everything</strong> saved in this browser — colours, flowers, favourites, saved palettes, templates and mixes, finishing touches and notes — and returns to the very first defaults. This cannot be undone${state.settings.date ? ` (including our date, ${esc(state.settings.date)})` : ''}.</p>
+        ${confirmResetAll ? `<div class="danger-actions"><span>Are you sure?</span><button type="button" class="btn btn-sm btn-danger" data-action="reset-all-confirm">Yes, erase everything</button><button type="button" class="btn btn-sm" data-action="reset-all-cancel">Keep my plan</button></div>` : `<button type="button" class="btn btn-sm btn-danger-ghost" data-action="reset-all-arm">Reset everything…</button>`}
+      </div>
     </div>
   </div>`;
 }
@@ -4594,7 +4658,7 @@ function render() {
     `<footer class="footer"><span>Made with <button type="button" class="footer-heart" data-action="secret-open" data-key="footer" title="A hidden message" aria-label="Reveal a hidden message">♥</button> for our engagement party · ${esc(coupleNames())}</span>
       <span class="enc-note">${encText('footer')}</span>
       <span>Saved automatically in this browser · <button class="btn btn-ghost btn-sm" data-action="settings">Personalise</button></span></footer>` +
-    mobileDock + renderSettings() + renderTemplatePreview() + renderFlowerDetail() + renderGuided() + renderSecretNote() + renderScrollHint() + `<div id="toast" class="toast" role="status"></div>`;
+    mobileDock + renderSettings() + renderTemplatePreview() + renderFlowerDetail() + renderGuided() + renderSecretNote() + `<div id="toast" class="toast" role="status"></div>`;
   if (pendingShareToast) { pendingShareToast = false; save(); setTimeout(() => toast('Welcome! This is the plan that was shared with you ♥'), 400); }
   if (!window.EyeDropper) {
     document.querySelectorAll('[data-action="eyedropper"]').forEach(btn => { btn.style.display = 'none'; });
@@ -5144,7 +5208,7 @@ document.addEventListener('click', e => {
     if (mix) applyMixRecipe(mix.recipe, mix.total, 'add', mix.name);
   }
   else if (a === 'guided-finish') { state.guidedOpen = false; state.step = 'plan'; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  else if (a === 'scroll-down') { window.scrollBy({ top: Math.max(320, window.innerHeight * 0.7), behavior: 'smooth' }); }
+  else if (a === 'scroll-down') { markScrollHintSeen(state.step); updateScrollHint(); window.scrollBy({ top: Math.max(320, window.innerHeight * 0.7), behavior: 'smooth' }); }
   else if (a === 'surprise') surpriseMe();
   else if (a === 'settings') { state.settingsOpen = true; save(); render(); }
   else if (a === 'close-settings') { state.settingsOpen = false; save(); render(); }
@@ -5152,18 +5216,20 @@ document.addEventListener('click', e => {
     if (e.target !== el) return;
     state.settingsOpen = false; save(); render();
   }
-  else if (a === 'reset-all') {
-    const keepSettings = { ...state.settings };
-    const keepPalettes = clone(state.savedPalettes || []);
-    const keepTemplates = clone(state.savedTemplates || []);
+  else if (a === 'reset-all-arm') { confirmResetAll = true; save(); render(); requestAnimationFrame(() => document.querySelector('.danger-zone')?.scrollIntoView({ block: 'end' })); }
+  else if (a === 'reset-all-cancel') { confirmResetAll = false; render(); }
+  else if (a === 'reset-all-confirm') {
     state = clone(DEFAULT_STATE);
-    state.settings = keepSettings;
-    state.savedPalettes = keepPalettes;
-    state.savedTemplates = keepTemplates;
-    state.flowers = {};
-    state.settingsOpen = false;
-    resetDraftFromPalette(activePalette(), activePalette().id.startsWith('custom-') ? activePalette().id : null);
-    save(); render(); toast('Finishing touches and flower choices cleared — your details and palettes are kept');
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    expandedModules.clear();
+    confirmDeletePaletteId = confirmDeleteTemplateId = confirmDeleteMixId = null;
+    confirmResetAll = false;
+    resetScrollHintSeen();
+    resetDraftFromPalette(activePalette());
+    window.scrollTo(0, 0);
+    save(); render();
+    toast('Everything cleared — completely fresh start ♥');
   }
   else if (a === 'copy-plan') copyText(buildPlanText(), 'Plan copied — paste it into a message or note ♥');
   else if (a === 'export-plan') {
