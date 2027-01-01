@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Our Engagement Party · Decoration Planner</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%271.5%27%20y%3D%271.5%27%20width%3D%2761%27%20height%3D%2761%27%20rx%3D%2715%27%20fill%3D%27%237B3F4E%27%2F%3E%3Ccircle%20cx%3D%2723.5%27%20cy%3D%2741%27%20r%3D%2713%27%20fill%3D%27none%27%20stroke%3D%27%23EAC97E%27%20stroke-width%3D%275.6%27%2F%3E%3Ccircle%20cx%3D%2740.5%27%20cy%3D%2741%27%20r%3D%2713%27%20fill%3D%27none%27%20stroke%3D%27%23F8EFE6%27%20stroke-width%3D%275.6%27%2F%3E%3Cg%20transform%3D%27translate%2818.4%209.5%29%20scale%281.15%29%27%3E%3Cpath%20d%3D%27M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78l1.06%201.06L12%2021.23l7.78-7.78%201.06-1.06a5.5%205.5%200%200%200%200-7.78z%27%20fill%3D%27%23F6CBD4%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+<link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%271.5%27%20y%3D%271.5%27%20width%3D%2761%27%20height%3D%2761%27%20rx%3D%2715%27%20fill%3D%27%237B3F4E%27%2F%3E%3Ccircle%20cx%3D%2723.5%27%20cy%3D%2741%27%20r%3D%2713%27%20fill%3D%27none%27%20stroke%3D%27%23EAC97E%27%20stroke-width%3D%275.6%27%2F%3E%3Ccircle%20cx%3D%2740.5%27%20cy%3D%2741%27%20r%3D%2713%27%20fill%3D%27none%27%20stroke%3D%27%23F8EFE6%27%20stroke-width%3D%275.6%27%2F%3E%3Cg%20transform%3D%27translate%2818.4%209.5%29%20scale%281.15%29%27%3E%3Cpath%20d%3D%27M20.84%204.61a5.5%205.5%200%200%200-7.78%200L12%205.67l-1.06-1.06a5.5%205.5%200%200%200-7.78%207.78l1.06%201.06L12%2021.23l7.78-7.78%201.06-1.06a5.5%205.5%200%200%200%200-7.78z%27%20fill%3D%27%23F6CBD4%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+<meta name="theme-color" content="#7B3F4E" />
 <meta name="description" content="A personal, modular decoration planner for an at-home engagement party: colour palettes, flower-by-flower surfaces and a printable shortlist." />
 <style>
 /* ============================================================================
@@ -1242,6 +1245,15 @@ button.mood-initials { background: transparent; font-family: var(--serif); curso
 .btn-danger:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .btn-danger-ghost { border-color: #CF9A9A; color: #8F2D2D; background: transparent; }
 .btn-danger-ghost:hover { background: #9D2C2C; border-color: #9D2C2C; color: #fff; }
+
+/* ---- V13 logo: two little rings + a heart -------------------------------- */
+button.brand-logo { width: 46px; height: 46px; padding: 0; background: transparent; border: 0; flex: none; display: grid; place-items: center; }
+.brand-logo-svg { width: 100%; height: 100%; display: block; overflow: visible; transition: transform .25s ease; }
+button.brand-logo:hover .brand-logo-svg { transform: scale(1.08) rotate(-2deg); }
+.brand-logo .logo-ring-accent, .brand-logo-mini .logo-ring-accent { stroke: var(--accent); }
+.brand-logo-mini { width: 38px; height: 38px; flex: none; display: block; }
+@media (max-width: 720px) { button.brand-logo { width: 38px; height: 38px; } }
+@media (prefers-reduced-motion: reduce) { .brand-logo-svg { transition: none; } button.brand-logo:hover .brand-logo-svg { transform: none; } }
 
 </style>
 </head>
@@ -3297,6 +3309,9 @@ function bindScrollHint() {
   window.addEventListener('resize', () => updateScrollHint(), { passive: true });
 }
 
+function brandLogoSVG() {
+  return `<svg class="brand-logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="23.5" cy="41" r="13" fill="none" stroke="#C6A15B" stroke-width="5.6"/><circle class="logo-ring-accent" cx="40.5" cy="41" r="13" fill="none" stroke="#7B3F4E" stroke-width="5.6"/><g transform="translate(18.4 9.5) scale(1.15)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#CE7E8B"/></g><path d="M10.5 15 C11.3 19.2 11.3 19.2 15.5 20 C11.3 20.8 11.3 20.8 10.5 25 C9.7 20.8 9.7 20.8 5.5 20 C9.7 19.2 9.7 19.2 10.5 15 Z" fill="#C6A15B"/><path d="M54 18 C54.64 21.36 54.64 21.36 58 22 C54.64 22.64 54.64 22.64 54 26 C53.36 22.64 53.36 22.64 50 22 C53.36 21.36 53.36 21.36 54 18 Z" fill="#C6A15B"/></svg>`;
+}
 function renderTopbar() {
   const s = state.settings;
   const count = totalSurfaceItems();
@@ -3306,13 +3321,9 @@ function renderTopbar() {
     flowers: `${flowerVarieties} varieties`,
     plan: `${count} ideas`
   };
-  const partnerInitial = (String(s.partnerName || '').trim()[0] || 'P').toUpperCase();
-  const yourInitial = (String(s.yourName || '').trim()[0] || 'Y').toUpperCase();
-  const usesPlaceholderNames = /partner/i.test(s.partnerName || '') || /your name/i.test(s.yourName || '');
-  const brandMark = usesPlaceholderNames ? '♥' : `${yourInitial}${partnerInitial}`;
   return `<header class="topbar"><div class="topbar-inner">
     <div class="brand">
-      <button type="button" class="brand-mark" data-action="secret-brand" title="Psst — tap the monogram for a hidden note" aria-label="Reveal a hidden note">${esc(brandMark)}</button>
+      <button type="button" class="brand-mark brand-logo" data-action="secret-brand" title="Psst — tap the little rings for a hidden note" aria-label="Reveal a hidden note">${brandLogoSVG()}</button>
       <div><div class="brand-title">${esc(coupleNames())}</div>
       <div class="brand-sub">Engagement party planner · ${esc(s.venue)}</div></div>
     </div>
@@ -4598,7 +4609,7 @@ function renderGuided() {
   return `<div class="guided-overlay" role="dialog" aria-modal="true" aria-label="Guided tour — ${esc(guidedStageLabel(step))}">
     <div class="guided-shell">
       <div class="guided-head">
-        <div class="guided-title"><span class="brand-mark small">♥</span><div><strong>Guided tour</strong><small>${esc(guidedStageLabel(step))}</small></div></div>
+        <div class="guided-title"><span class="brand-logo-mini">${brandLogoSVG()}</span><div><strong>Guided tour</strong><small>${esc(guidedStageLabel(step))}</small></div></div>
         <button type="button" class="btn btn-icon guided-close-btn" data-action="guided-close" aria-label="Close guided tour">✕</button>
       </div>
       <div class="guided-progress" role="img" aria-label="Progress: ${esc(guidedStageLabel(step))}"><span style="width:${pct}%"></span></div>
